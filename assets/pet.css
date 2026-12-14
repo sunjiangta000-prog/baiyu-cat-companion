@@ -1,0 +1,36 @@
+.pet-actor{position:fixed;left:0;top:0;width:var(--pet-size,96px);height:var(--pet-size,96px);z-index:40;pointer-events:none;will-change:transform}
+.pet-touch{position:absolute;inset:12% 14% 0;cursor:pointer;border:0;background:none;padding:0;pointer-events:auto;touch-action:pan-y;border-radius:40%;-webkit-tap-highlight-color:transparent}
+.pet-touch:focus-visible{outline:2px solid #eac78d;outline-offset:5px}
+.pet-art{position:absolute;inset:-14% -19% 0;pointer-events:none;transform-origin:50% 96%;filter:drop-shadow(0 3px 2px #0003)}
+.pet-pose{position:absolute;inset:0;background-image:var(--byp-atlas-base,none);background-size:200% 200%;background-repeat:no-repeat;opacity:0;transition:opacity 55ms linear;pointer-events:none;transform-origin:50% 96%}
+.pet-pose-idle{background-position:0 0}
+.pet-pose-jump{background-position:100% 0;transform:translateY(12%)}
+.pet-pose-sleep{background-position:0 100%;transform:translateY(22%)}
+.pet-pose-happy{background-position:100% 100%;transform:translateY(8%)}
+.pet-pose-walk{background-image:var(--byp-atlas-walk,none);background-position:0 0;transform:translateY(5%)}
+.pet-actor[data-step="1"] .pet-pose-walk{background-position:100% 0}
+.pet-actor[data-step="2"] .pet-pose-walk{background-position:0 100%;transform:translateY(10.3%)}
+.pet-actor[data-step="3"] .pet-pose-walk{background-position:100% 100%;transform:translateY(10%)}
+.pet-actor[data-pose=idle] .pet-pose-idle,.pet-actor[data-pose=walk] .pet-pose-walk,.pet-actor[data-pose=jump] .pet-pose-jump,.pet-actor[data-pose=sleep] .pet-pose-sleep,.pet-actor[data-pose=happy] .pet-pose-happy{opacity:1}
+.pet-actor[data-motion=crouch] .pet-art{animation:pet-crouch .12s ease-out both}
+.pet-actor[data-motion=land] .pet-art{animation:pet-land .18s ease-out both}
+.pet-actor.is-happy .pet-art{animation:pet-happy .48s ease-in-out}
+.pet-actor.is-sleeping .pet-art{animation:pet-breathe 3.5s ease-in-out infinite}
+.pet-shadow{position:fixed;left:0;top:0;width:54px;height:7px;background:#0004;filter:blur(3px);border-radius:50%;z-index:39;pointer-events:none}
+.pet-zzz{position:absolute;right:-5px;top:15%;font:600 13px Georgia,serif;color:#e9c78e;letter-spacing:3px;display:none;pointer-events:none}
+.is-sleeping .pet-zzz{display:block}
+.pet-bubble{position:absolute;left:50%;bottom:105%;transform:translateX(-50%);white-space:nowrap;color:#eee4d5;background:#213036;border:1px solid #d1aa6959;border-radius:12px;padding:7px 11px;font:12px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 5px 20px #0003}
+.pet-menu{position:fixed;z-index:60;background:#1d2b2f;border:1px solid #d5b47766;box-shadow:0 10px 35px #0006;border-radius:13px;padding:6px;width:150px}
+.pet-menu button{width:100%;min-height:40px;border:0;border-radius:8px;text-align:left;color:#eee5d6;background:transparent;padding:8px 11px;cursor:pointer;font:13px system-ui,sans-serif}
+.pet-menu button:hover,.pet-menu button:focus-visible{background:#d5b47722;outline:1px solid #d5b47777}
+.pet-heart{position:fixed;z-index:45;pointer-events:none;font:20px/1 Georgia;color:#e7a6a0;animation:pet-heart .8s ease-out forwards}
+.pet-local-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);z-index:80;border:1px solid #d1aa6966;border-radius:12px;padding:12px 18px;color:#eee4d5;background:#1d2b2ff2;box-shadow:0 8px 30px #0004;font:13px system-ui,sans-serif}
+.pet-local-toast[hidden],.pet-menu[hidden],.pet-actor[hidden],.pet-shadow[hidden]{display:none}
+#pet-dock [data-action][aria-pressed=true]{box-shadow:inset 0 0 0 1px #e0bd80;background:#d2ab672a!important}
+.pet-paused *, .pet-no-motion *{animation:none!important;transition:none!important}
+@keyframes pet-crouch{from{transform:scale(1)}to{transform:scale(1.07,.88)}}
+@keyframes pet-land{0%{transform:scale(1.08,.88)}65%{transform:scale(.985,1.025)}100%{transform:scale(1)}}
+@keyframes pet-happy{0%,100%{transform:translateY(0)}45%{transform:translateY(-3%) rotate(-2deg)}}
+@keyframes pet-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.98)}}
+@keyframes pet-heart{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-54px) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.pet-art,.pet-heart{animation:none!important}.pet-pose{transition:none!important}}

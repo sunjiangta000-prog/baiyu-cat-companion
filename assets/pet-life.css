@@ -1,0 +1,10 @@
+/* Multi-frame grooming and stretching; original alpha atlas retained. */
+.pet-pose-action[data-action-frame="16"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:-1.18865% -7.00240%;clip-path:inset(11.745% 13.085% 2.500% 13.085%);transform:none}
+.pet-pose-action[data-action-frame="17"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:32.36196% -7.00240%;clip-path:inset(11.532% 12.128% 2.500% 12.128%);transform:none}
+.pet-pose-action[data-action-frame="18"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:66.10429% -7.00240%;clip-path:inset(16.213% 12.128% 2.500% 12.128%);transform:none}
+.pet-pose-action[data-action-frame="19"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:100.19172% -7.00240%;clip-path:inset(11.957% 12.660% 2.500% 12.660%);transform:none}
+.pet-pose-action[data-action-frame="20"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:0.34509% 92.75779%;clip-path:inset(16.213% 8.617% 2.500% 8.617%);transform:none}
+.pet-pose-action[data-action-frame="21"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:34.77761% 93.23741%;clip-path:inset(16.851% 5.213% 2.500% 5.213%);transform:none}
+.pet-pose-action[data-action-frame="22"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:69.63190% 93.23741%;clip-path:inset(16.213% 3.830% 2.500% 3.830%);transform:none}
+.pet-pose-action[data-action-frame="23"]{background-image:var(--byp-atlas-life,none);background-size:377.4468085106383% 188.72340425531914%;background-position:101.41871% 92.75779%;clip-path:inset(15.787% 9.043% 2.500% 9.043%);transform:none}
+.has-action-atlas[data-pose=groom] .pet-art,.has-action-atlas[data-pose=stretch] .pet-art{animation:none}
